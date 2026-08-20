@@ -7,7 +7,10 @@
 | P2       | $50-100/day | 2 hours       | Team Lead           |
 | P3       | $10-50/day  | Next business day | Self-resolve    |
 
-**Note on these bands:** these thresholds reflect the fictional company scenario this lab is built around (a real cloud bill, GPU instances, meaningful daily spend) — not the literal shared training account this lab was built in. This account's actual configured subscription thresholds are $10 (all-services) and $5 (EC2), and every real anomaly observed here during setup topped out at $1.24 — well below even P3. In a real deployment, severity bands and subscription thresholds should be tuned together against actual observed spend, not treated as fixed defaults; this table intentionally targets the scenario's scale, not this sandbox's.
+**Note on these bands:** 
+These thresholds reflect the fictional company scenario this lab is built around (a real cloud bill, GPU instances, meaningful daily spend) and not the literal shared training account this lab was built in. 
+This account's actual configured subscription thresholds are $10 (all-services) and $5 (EC2), and every real anomaly observed here during setup topped out at $1.24.
+Well below even P3. In a real deployment, severity bands and subscription thresholds should be tuned together against actual observed spend, not treated as fixed defaults; this table intentionally targets the scenario's scale, not this sandbox's.
 
 ## Step-by-Step Response
 
@@ -29,7 +32,9 @@ aws ce get-cost-and-usage \
   --metrics "BlendedCost" \
   --group-by Type=DIMENSION,Key=SERVICE
 ```
-**Known limitation:** the `get-cost-and-usage` command above requires "IAM user and role access to Billing information" to be activated account-wide by the root user — confirmed unavailable for this IAM user during this lab (see `alert-flow.md`). Verify this access before an incident, not during one; if unavailable, root-cause investigation falls back to the anomaly detail view in the console instead.
+**Known limitation:**
+ the `get-cost-and-usage` command above requires "IAM user and role access to Billing information" to be activated account-wide by the root user and confirmed unavailable for this IAM user during this lab (see `alert-flow.md`). 
+ Verify this access before an incident, not during one; if unavailable, root-cause investigation falls back to the anomaly detail view in the console instead.
 
 ### 3. Investigate Resources
 ```bash
